@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <VersionPrefix>$(FrameworkVer)</VersionPrefix>
+        <RepositoryUrl>https://github.com/navidtrc/DDD-Framework</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageTags>Framework.Core.ApplicationServices;Foundation</PackageTags>
+        <IsPackable>true</IsPackable>
+        <PackageId>Framework.Core.ApplicationServices</PackageId>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <Platforms>AnyCPU</Platforms>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <DebugType>embedded</DebugType>
+        <TargetFramework>net8.0</TargetFramework>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Framework.Core.Contracts\Framework.Core.Contracts.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="FluentValidation" />
+    </ItemGroup>
+
+</Project>

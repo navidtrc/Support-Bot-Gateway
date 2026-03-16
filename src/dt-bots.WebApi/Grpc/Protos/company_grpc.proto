@@ -1,0 +1,21 @@
+syntax = "proto3";
+package bots;
+
+import "google/protobuf/empty.proto";
+
+service BotGrpc {
+  rpc SaveOrUpdateTelegram (BotDto) returns (ResponseDto);
+  rpc SaveOrUpdateBale (BotDto) returns (ResponseDto);
+}
+
+message BotDto {
+  int64 companyId = 1;
+  string apiKey = 2;
+  string botToken = 3;
+  bool isActive = 4;
+}
+
+message ResponseDto {
+  bool isActive = 1;
+  string ErrorMessage = 2;
+}

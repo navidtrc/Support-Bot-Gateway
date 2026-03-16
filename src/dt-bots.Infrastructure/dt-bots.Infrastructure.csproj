@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <RootNamespace>dt_bots.Infrastructure</RootNamespace>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Newtonsoft.Json" />
+      <PackageReference Include="StackExchange.Redis" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\dt-bots.Application\dt-bots.Application.csproj" />
+      <ProjectReference Include="..\dt-bots.Domain\dt-bots.Domain.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="EF\" />
+      <Folder Include="EF\Migrations\" />
+    </ItemGroup>
+
+</Project>

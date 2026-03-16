@@ -1,0 +1,27 @@
+{
+  "profiles": {
+    "dt-bots.Web": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_HTTP_PORTS": "4000",
+        "ASPNETCORE_HTTPS_PORTS": "4001",
+        "ASPNETCORE_ENVIRONMENT": "Self"
+      },
+      "dotnetRunMessages": true,
+      "applicationUrl": "https://localhost:4001;http://localhost:4000"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker",
+      "launchBrowser": false,
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}/swagger",
+      "environmentVariables": {
+        "ASPNETCORE_HTTPS_PORTS": "8081",
+        "ASPNETCORE_HTTP_PORTS": "8080"
+      },
+      "publishAllPorts": true,
+      "useSSL": true
+    }
+  }
+}

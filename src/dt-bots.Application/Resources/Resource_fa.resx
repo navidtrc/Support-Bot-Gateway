@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+      Microsoft ResX Schema 
+      
+      Version 2.0
+      
+      The primary goals of this format is to allow a simple XML format 
+      that is mostly human readable. The generation and parsing of the 
+      various data types are done through the TypeConverter classes 
+      associated with the data types.
+      
+      Example:
+      
+      ... ado.net/XML headers & schema ...
+      <resheader name="resmimetype">text/microsoft-resx</resheader>
+      <resheader name="version">2.0</resheader>
+      <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+      <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+      <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+      <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+      <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+          <value>[base64 mime encoded serialized .NET Framework object]</value>
+      </data>
+      <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+          <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+          <comment>This is a comment</comment>
+      </data>
+                  
+      There are any number of "resheader" rows that contain simple 
+      name/value pairs.
+      
+      Each data row contains a name, and value. The row also contains a 
+      type or mimetype. Type corresponds to a .NET class that support 
+      text/value conversion through the TypeConverter architecture. 
+      Classes that don't support this are serialized and stored with the 
+      mimetype set.
+      
+      The mimetype is used for serialized objects, and tells the 
+      ResXResourceReader how to depersist the object. This is currently not 
+      extensible. For a given mimetype the value must be set accordingly:
+      
+      Note - application/x-microsoft.net.object.binary.base64 is the format 
+      that the ResXResourceWriter will generate, however the reader can 
+      read any of the formats listed below.
+      
+      mimetype: application/x-microsoft.net.object.binary.base64
+      value   : The object must be serialized with 
+              : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+              : and then encoded with base64 encoding.
+      
+      mimetype: application/x-microsoft.net.object.soap.base64
+      value   : The object must be serialized with 
+              : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+              : and then encoded with base64 encoding.
+  
+      mimetype: application/x-microsoft.net.object.bytearray.base64
+      value   : The object must be serialized into a byte array 
+              : using a System.ComponentModel.TypeConverter
+              : and then encoded with base64 encoding.
+      -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string"/>
+                            <xsd:attribute name="type" type="xsd:string"/>
+                            <xsd:attribute name="mimetype" type="xsd:string"/>
+                            <xsd:attribute ref="xml:space"/>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string"/>
+                            <xsd:attribute name="name" type="xsd:string"/>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
+                            <xsd:attribute ref="xml:space"/>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required"/>
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral,
+            PublicKeyToken=b77a5c561934e089
+        </value>
+    </resheader>
+    <data name="AgentConnected" xml:space="preserve">
+    <value>💬 مکالمه شما به {0} متصل شد، لطفا سوال یا پیام خود را ارسال کنید. تیم پشتیبانی پاسخ خواهد داد</value>
+  </data>
+    <data name="ArticleLinkNotFound" xml:space="preserve">
+    <value>لینک مقاله در دسترس نیست.</value>
+  </data>
+    <data name="AskForRating" xml:space="preserve">
+    <value>به فرآیند پشتیبانی چه امتیازی میدهید؟</value>
+  </data>
+    <data name="Average" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+    <data name="back" xml:space="preserve">
+    <value>🔙 بازگشت</value>
+  </data>
+    <data name="ChooseArticle" xml:space="preserve">
+    <value>لطفاً یکی از مقالات زیر را انتخاب کنید:</value>
+  </data>
+    <data name="ChooseArticleCategory" xml:space="preserve">
+    <value>لطفاً یکی از دسته‌بندی‌های زیر را انتخاب کنید:</value>
+  </data>
+    <data name="ChooseFaq" xml:space="preserve">
+    <value>لطفاً یکی از سوالات زیر را انتخاب کنید:</value>
+  </data>
+    <data name="ConnectingToHubWaitingMessage" xml:space="preserve">
+    <value>⏳ در حال اتصال. لطفا صبر کنید...</value>
+  </data>
+    <data name="ConversationDone" xml:space="preserve">
+    <value>گفتگو خاتمه یافت.</value>
+  </data>
+    <data name="DateFormat" xml:space="preserve">
+    <value>مقدار تاریخ را به صورت {0} وارد کنید. مثال: ۱۴۰۴/۰۱/۰۱</value>
+  </data>
+    <data name="Excellent" xml:space="preserve">
+    <value>عالی</value>
+  </data>
+    <data name="faq" xml:space="preserve">
+    <value>📋 سوالات</value>
+  </data>
+    <data name="FaqNotFound" xml:space="preserve">
+    <value>سوالی پیدا نشد.</value>
+  </data>
+    <data name="Good" xml:space="preserve">
+    <value>خوب</value>
+  </data>
+    <data name="InputMustBeValidDate" xml:space="preserve">
+    <value>داده ورودی باید تاریخ باشد</value>
+  </data>
+    <data name="InputMustBoolean" xml:space="preserve">
+    <value>لطفا فقط از میان کلیدهای مشخص شده انتخاب کنید</value>
+  </data>
+    <data name="InputMustInteger" xml:space="preserve">
+    <value>داده ورودی باید عدد باشد</value>
+  </data>
+    <data name="knowledge_base" xml:space="preserve">
+    <value>📚 پایگاه دانش</value>
+  </data>
+    <data name="no" xml:space="preserve">
+    <value>خیر</value>
+  </data>
+    <data name="NoAnyArticle" xml:space="preserve">
+    <value>مقاله‌ای پیدا نشد.</value>
+  </data>
+    <data name="NoAnyFaq" xml:space="preserve">
+    <value>در حال حاضر سوالات متداولی ثبت نشده است</value>
+  </data>
+    <data name="NoAnyKnowledgeBase" xml:space="preserve">
+    <value>مقاله‌ای برای این دسته‌بندی پیدا نشد.</value>
+  </data>
+    <data name="NoAnyKnowledgeBaseCategory" xml:space="preserve">
+    <value>در حال حاضر پایگاه دانشی ثبت نشده است</value>
+  </data>
+    <data name="NotSupportedTime" xml:space="preserve">
+    <value>⏰ تیم پشتیبانی خارج از ساعات کاری است. ساعات کاری امروز: {0} تا {1} میباشد. لطفاً پیام خود را ارسال کنید، ما در اولین فرصت پاسخ خواهیم داد.</value>
+  </data>
+    <data name="NotSupportedTime2" xml:space="preserve">
+    <value>⏰ تیم پشتیبانی خارج از ساعات کاری است. لطفاً پیام خود را ارسال کنید، ما در اولین فرصت پاسخ خواهیم داد.</value>
+  </data>
+    <data name="Poor" xml:space="preserve">
+    <value>ضعیف</value>
+  </data>
+    <data name="ReceivedFile" xml:space="preserve">
+    <value>📁 فایل دریافت شد: {0}\n🔗 لینک فایل: {1}\n📏 اندازه: {2} بایت\n📄 نوع محتوا: {3}</value>
+  </data>
+    <data name="SendFileNotAllowed" xml:space="preserve">
+    <value>ارسال فایل مجاز نمیباشد</value>
+  </data>
+    <data name="SendPhotoNotAllowed" xml:space="preserve">
+    <value>ارسال عکس مجاز نمیباشد</value>
+  </data>
+    <data name="SendVoiceNotAllowed" xml:space="preserve">
+    <value>ارسال وویس مجاز نمیباشد</value>
+  </data>
+    <data name="support_agent" xml:space="preserve">
+    <value>💬 پشتیبانی</value>
+  </data>
+    <data name="VeryPoor" xml:space="preserve">
+    <value>خیلی ضعیف</value>
+  </data>
+    <data name="yes" xml:space="preserve">
+    <value>بله</value>
+  </data>
+    <data name="CheckArticle" xml:space="preserve">
+    <value>مشاهده مقاله</value>
+  </data>
+    <data name="ArticlePrompt" xml:space="preserve">
+    <value>برای مشاهده مقاله، روی دکمه زیر کلیک کنید </value>
+  </data>
+    <data name="ArrayGuide" xml:space="preserve">
+    <value>لطفا مقادیر مختلف مورد نظرتان را در سطرهای زیر هم وارد کنید</value>
+  </data>
+    <data name="FileGuide" xml:space="preserve">
+    <value>برای ارسال فایل میتوانید فایل را آپلود کنید و یا URL آن را ارسال کنید.</value>
+  </data>
+    <data name="FileUploadFailed" xml:space="preserve">
+    <value>مشکلی در هنگام بارگذاری فایل رخ داد. لطفاً دوباره تلاش کنید یا در صورت ادامه مشکل، با پشتیبانی تماس بگیرید.</value>
+  </data>
+    <data name="NextPage" xml:space="preserve">
+    <value>صفحه بعد</value>
+  </data>
+    <data name="PrevPage" xml:space="preserve">
+    <value>صفحه قبل</value>
+  </data>
+    <data name="UserBlocked" xml:space="preserve">
+    <value>حساب کاربری شما مسدود شده لطفا با پشتیبانی تماس بگیرید</value>
+  </data>
+    <data name="ArrayHint" xml:space="preserve">
+    <value>لطفا موارد مورد نظر خود را انتخاب نموده و سپس کلید ارسال را فشار دهید</value>
+  </data>
+    <data name="CompanySettingsNotFound" xml:space="preserve">
+<value>
+در دریافت اطلاعات مشکلی پیش آمده است.
+لطفا با پشتیبانی تماس بگیرید.
+کد پیگیری: {0}
+</value>
+</data>
+</root>

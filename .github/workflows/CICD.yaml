@@ -1,0 +1,156 @@
+name: CI Build
+
+on:
+  push:
+    branches:
+      - development
+      - production
+
+env:
+  DT_BOTS_SERVICE_IMAGE: dt-bots-service-image
+
+
+
+jobs:
+
+################### start dt-bots-service ################################################
+  build-dt-bots-service:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: 8.0.401
+
+      - name: Install gRPC tool
+        run: |
+          export DOTNET_TOOL_PATH="$HOME/.dotnet/tools"
+          dotnet tool install dotnet-grpc --tool-path $DOTNET_TOOL_PATH
+          echo "$DOTNET_TOOL_PATH" >> $GITHUB_PATH
+
+      - name: Restore dependencies
+        run: dotnet restore src/dt-bots.WebApi/dt-bots.WebApi.csproj
+
+      - name: Clean and publish
+        run: |
+          rm -rf src/dt-bots.WebApi/publish
+          dotnet publish src/dt-bots.WebApi/dt-bots.WebApi.csproj -c Release -o src/dt-bots.WebApi/publish
+
+      - name: Build the Docker image
+        run: |
+          if [ "${{ github.ref }}" == "refs/heads/production" ]; then
+            docker build -f src/dt-bots.WebApi/production.Dockerfile \
+              --tag "erfanmazraei/dastyartech:${{ github.ref == 'refs/heads/development' && 'development' || 'production' }}-$DT_BOTS_SERVICE_IMAGE-${{ github.sha }}" \
+              src/dt-bots.WebApi/
+          else
+            docker build -f src/dt-bots.WebApi/development.Dockerfile \
+              --tag "erfanmazraei/dastyartech:${{ github.ref == 'refs/heads/development' && 'development' || 'production' }}-$DT_BOTS_SERVICE_IMAGE-${{ github.sha }}" \
+              src/dt-bots.WebApi/
+          fi
+
+
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Publish Docker image
+        run: |
+          docker push "erfanmazraei/dastyartech:${{ github.ref == 'refs/heads/development' && 'development' || 'production' }}-$DT_BOTS_SERVICE_IMAGE-${{ github.sha }}"
+
+  tag-on-argocd-dt-bots-service:
+    name: tag-on-argocd-dt-bots-service
+    runs-on: ubuntu-latest
+    needs:
+      - build-dt-bots-service
+    steps:
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+
+      - name: Checkout Argocd Repository
+        run: |
+          rm -rf argocd-repo-production-dt-bots-service && rm -rf argocd-repo-development-dt-bots-service
+          if [ "${{ github.ref }}" == "refs/heads/production" ]; then
+            git clone git@github.com:erfanmazmaz/kuber-deploy-production.git argocd-repo-production-dt-bots-service
+          else
+            git clone git@github.com:erfanmazmaz/kuber-deploy-development.git argocd-repo-development-dt-bots-service
+          fi
+
+      - name: Set Image Tag
+        run: |
+          DT_BOTS_SERVICE_IMAGE_TAG="erfanmazraei/dastyartech:${{ github.ref == 'refs/heads/production' && 'production' || 'development' }}-$DT_BOTS_SERVICE_IMAGE-${GITHUB_SHA}"
+          sed -i "s|image: erfanmazraei/dastyartech:${{ github.ref == 'refs/heads/production' && 'production' || 'development' }}-dt-bots-service-image-[a-z0-9]*|image: ${DT_BOTS_SERVICE_IMAGE_TAG}|" argocd-repo-${{ github.ref == 'refs/heads/production' && 'production' || 'development' }}-dt-bots-service/dt-bots-service/dt-bots-service-deployment.yaml
+
+      - name: Commit Changes to Argocd Repo
+        run: |
+          cd argocd-repo-${{ github.ref == 'refs/heads/production' && 'production' || 'development' }}-dt-bots-service/dt-bots-service/
+          git config --local user.email "erfanmazraei@gmail.com"
+          git config --local user.name "erfanmazraei"
+          git add dt-bots-service-deployment.yaml
+          git commit -m "Update image tag to :  ${GITHUB_SHA} "
+          git push origin main
+
+  notifyTelegram-dt-bots-service:
+    runs-on: ubuntu-latest
+    needs:
+      - build-dt-bots-service
+      - tag-on-argocd-dt-bots-service
+    if: always()
+    steps:
+      - name: Send failure message for build-dt-bots-service
+        if: needs.build-dt-bots-service.result == 'failure'
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_TO }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+
+          message: |
+            Repository: ${{ github.event.repository.name }}
+            Branch: ${{ github.ref }}
+            User: ${{ github.actor }}
+            Commit Name: ${{ github.event.head_commit.message }}
+            Commit Link: https://github.com/${{ github.repository }}/commit/${{ github.sha }}
+            ops: ***build-dt-bots-service** has failed🚨.
+
+      - name: Send failure message for tag-on-argocd-dt-bots-service
+        if: needs.tag-on-argocd-dt-bots-service.result == 'failure'
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_TO }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+
+          message: |
+            Repository: ${{ github.event.repository.name }}
+            Branch: ${{ github.ref }}
+            User: ${{ github.actor }}
+            Commit Name: ${{ github.event.head_commit.message }}
+            Commit Link: https://github.com/${{ github.repository }}/commit/${{ github.sha }}
+            ops: ***tag-on-argocd-dt-bots-service** has failed🚨.
+
+      - name: Send success message
+        if: needs.build-dt-bots-service.result == 'success' && needs.tag-on-argocd-dt-bots-service.result == 'success'
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_TO }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+
+          message: |
+            Repository: ${{ github.event.repository.name }}
+            Branch: ${{ github.ref }}
+            User: ${{ github.actor }}
+            Commit Name: ${{ github.event.head_commit.message }}
+            Commit Link: https://github.com/${{ github.repository }}/commit/${{ github.sha }}
+            wow: ***All jobs dt-bots-service have completed successfully✅***
+
+
+################### end dt-bots-service ################################################
